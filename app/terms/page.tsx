@@ -31,18 +31,20 @@ export default function Terms() {
 
             {/*
               DRAFT — for Wakeel (General Counsel) to review before this goes live.
-              Terms of the AED 1,850 Launch offer as stated by Mans on 2026-10-27:
+              Terms of the Launch offer as stated by Mans on 2026-10-27 (no price on the
+              public site since 2026-12-02: the price is in the quote):
               50% or 100% payment by Stripe link, 2 change rounds included, refund
               if we don't deliver the agreed site. "Up to 5 pages" and "hosting and
               domain not included unless stated" come from ~/projects/leads/config.md.
             */}
-            <h2 id="launch-offer">The Launch offer (AED 1,850)</h2>
+            <h2 id="launch-offer">The Launch offer</h2>
             <p>
               Before you pay anything, we design a free concept of your new website from your
               current site and public content. If you don&apos;t want to go ahead, you owe nothing.
             </p>
             <p>
-              If you do, the Launch website is AED 1,850, one-off: up to 5 pages, built from the
+              If you do, the Launch website is a one-off price that we quote you before you pay: up to
+              5 pages, built from the
               concept you approved. Hosting and domain are not included unless the proposal says so.
               You pay by Stripe payment link, either 50% to start and 50% before the site goes live,
               or 100% up front.

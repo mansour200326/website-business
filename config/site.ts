@@ -69,8 +69,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "AED 1,850 · live in 2 working days · free concept first",
-    line: "Websites for UAE businesses from AED 1,850, live in 2 working days. See your free concept first.",
+    short: "Live in 2 working days · free concept first · message us for the price",
+    line: "Websites for UAE businesses, live in 2 working days. See your free concept first, then message us for the price.",
   },
 
   /** Company details for the footer (trust). */
@@ -86,7 +86,7 @@ export const site = {
   meta: {
     title: "Websmith — Independent Web Studio, Dubai",
     description:
-      "Websites for UAE businesses from AED 1,850, live in 2 working days, and you see a free concept first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
+      "Websites for UAE businesses, live in 2 working days, and you see a free concept first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
@@ -142,7 +142,7 @@ export const site = {
     {
       name: "Launch",
       subject: "Launch",
-      price: "AED 1,850 · live in 2 working days",
+      price: "Ask for a quote · live in 2 working days",
       description:
         "A custom brand site that makes you look established from the first visit — structure, design, and content, done properly.",
     },
@@ -176,7 +176,7 @@ export const site = {
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
     title: "Tell us about your business. We'll send a free concept.",
-    support: "AED 1,850 · live in 2 working days · free concept first.",
+    support: "Message us for the price · live in 2 working days · free concept first.",
     cta: "Message on WhatsApp",
   },
 
