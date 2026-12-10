@@ -69,8 +69,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "Live in 2 working days · free concept first · message us for the price",
-    line: "Websites for UAE businesses, live in 2 working days. See your free concept first, then message us for the price.",
+    short: "Live in 2 working days · see your new website first · message us for the price",
+    line: "Websites for UAE businesses, live in 2 working days. See your new website first, then message us for the price.",
   },
 
   /** Company details for the footer (trust). */
@@ -78,15 +78,15 @@ export const site = {
 
   /** Pre-filled WhatsApp messages. `{service}` is swapped for the package name. */
   whatsapp: {
-    general: "Hi Websmith, I'd like a free concept for my business website.",
-    quoteTemplate: "Hi Websmith, I'm interested in the {service} package. Can you send me a free concept first?",
+    general: "Hi Websmith, I'd like to see a new website for my business.",
+    quoteTemplate: "Hi Websmith, I'm interested in the {service} package. Can you show me my new website first?",
   },
 
   /** SEO / metadata */
   meta: {
     title: "Websmith — Independent Web Studio, Dubai",
     description:
-      "Websites for UAE businesses, live in 2 working days, and you see a free concept first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
+      "Websites for UAE businesses, live in 2 working days, and you see your new website first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
@@ -96,7 +96,7 @@ export const site = {
     tagline: "Websites, forged properly.",
     support:
       "Custom design, real motion, and native Arabic — one independent studio in Dubai, no agency overhead.",
-    cta: "Get my free concept",
+    cta: "See my new website",
   },
 
   /** PORTFOLIO — exactly three projects, each a full-viewport moment */
@@ -129,7 +129,7 @@ export const site = {
     },
   ] as Project[],
 
-  /** CONCEPTS — free concepts we made for UAE businesses from their own sites.
+  /** CONCEPTS — preview sites we made for UAE businesses from their own sites.
    *  Shown ONLY as concepts, clearly labelled; these are not clients. */
   concepts: [
     { id: "al-qaser", title: "Steel fabrication workshop", place: "Al Quoz, Dubai", url: "https://preview.websmith.ae/al-qaser/" },
@@ -162,21 +162,21 @@ export const site = {
     },
   ] as Package[],
 
-  /** ABOUT / PROCESS — matches the outreach offer: free concept, then 2 working days */
+  /** ABOUT / PROCESS — matches the outreach offer: preview first, then 2 working days */
   about: {
     title: "One smith. Your site live in 2 working days.",
     body: "Websmith is one independent studio in Dubai — design, build, motion, and native Arabic under one roof. No agency overhead, no drawn-out timelines. You talk to Mansour, the person doing the work.",
   },
   process: [
-    { label: "Day 0", title: "Your free concept", text: "We design a concept of your new site from your own content and photos. You see it before you pay anything." },
+    { label: "Day 0", title: "Your new website, first", text: "We design a concept of your new site from your own content and photos. You see it before you pay anything." },
     { label: "Day 1", title: "You approve, we build", text: "Say yes, pay by Stripe link, and we build the full site with your pages, text and photos." },
     { label: "Day 2", title: "Live on your domain", text: "Checked on every device, then live on your own domain. Two rounds of changes included." },
   ] as Phase[],
 
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
-    title: "Tell us about your business. We'll send a free concept.",
-    support: "Message us for the price · live in 2 working days · free concept first.",
+    title: "Tell us about your business. We'll show you your new website first.",
+    support: "Message us for the price · live in 2 working days · see your new website first.",
     cta: "Message on WhatsApp",
   },
 

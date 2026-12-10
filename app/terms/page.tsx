@@ -39,7 +39,7 @@ export default function Terms() {
             */}
             <h2 id="launch-offer">The Launch offer</h2>
             <p>
-              Before you pay anything, we design a free concept of your new website from your
+              Before you pay anything, we design a preview of your new website from your
               current site and public content. If you don&apos;t want to go ahead, you owe nothing.
             </p>
             <p>

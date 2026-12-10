@@ -219,3 +219,25 @@ path in ink, with a cyan period, on ivory); the PNG fallbacks `icon-32.png`,
 
 To promote to production later, push to the default branch (or run
 `vercel --prod` with the Vercel CLI).
+
+## Outreach unsubscribe (`/unsubscribe`)
+
+Cold B2B emails link to `https://websmith.ae/unsubscribe?e=<email>&t=<token>`.
+
+- `t = base64url(HMAC-SHA256(UNSUB_SECRET, lowercased+trimmed email))` (43 chars, no padding).
+  Generate links with `UNSUB_SECRET=… node scripts/unsub-link.mjs jane@acme.com` (a Python
+  equivalent is in the script header).
+- `GET /unsubscribe` shows a page with a one-click button (prefilled with `e`; an email field
+  when `e` is absent). Nothing is recorded on GET, so mail scanners that pre-fetch links don't opt anyone out.
+- `POST /unsubscribe` records the opt-out. It also accepts RFC 8058 one-click
+  (`List-Unsubscribe=One-Click`, with `e`/`t` in the query string). Source is `one-click`, `link`
+  (valid token for that email) or `manual` (typed address, no valid token).
+  Tradeoff: manual opt-outs are accepted without proof of ownership, so anyone could opt out an
+  address they don't own. The harm is only that we stop emailing that address, so we accept it
+  rather than refuse a genuine opt-out.
+- Store: Vercel Blob (private store), one blob per address under `unsubscribes/`. Local dev without a
+  Blob token falls back to `.data/unsubscribes.json` (never in production).
+- Read the list: `curl -H "Authorization: Bearer $UNSUB_LIST_TOKEN" https://websmith.ae/api/unsubscribes`
+  → CSV `email,date,source`.
+- Env vars (Vercel → Project → Settings → Environment Variables; see `.env.example`):
+  `UNSUB_SECRET`, `UNSUB_LIST_TOKEN`, `BLOB_READ_WRITE_TOKEN` (auto-set when a Blob store is connected).

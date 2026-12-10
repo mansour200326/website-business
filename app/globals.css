@@ -159,7 +159,7 @@ nav{position:sticky;top:0;z-index:60;background:rgba(246,244,239,.82);backdrop-f
   .kin .kin-word{will-change:auto}
 }
 
-/* ---------- CONCEPTS (free concepts, not clients) ---------- */
+/* ---------- CONCEPTS (preview sites, not clients) ---------- */
 .concepts-note{color:var(--body);font-size:17px;max-width:60ch;margin:18px 0 40px;line-height:1.6}
 .concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .concept{display:block;text-decoration:none;color:var(--ink)}
@@ -220,6 +220,15 @@ footer{background:var(--ink-deep);color:var(--bg);border-radius:28px 28px 0 0;ma
 .legal p{color:var(--body);margin-bottom:14px}
 .legal a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--cyan);padding-bottom:1px}
 .legal .legal-note{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.6}
+
+/* ---------- UNSUBSCRIBE (/unsubscribe) ---------- */
+.unsub-form{margin:28px 0 8px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.unsub-form label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.unsub-form input[type=email]{width:100%;max-width:420px;padding:15px 18px;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.unsub-form input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.unsub-addr{font-family:var(--font-serif),Georgia,serif;font-size:26px;color:var(--ink)!important;margin:0 0 6px!important;word-break:break-all}
+.unsub-alt{margin-top:28px;color:var(--muted)!important;font-size:15px}
+.unsub-error{color:#9B2C2C!important;font-weight:600}
 
 /* ---------- ADMIN DASHBOARD (/dashboard) ---------- */
 .dash{max-width:1120px;margin:0 auto;padding:36px 28px 80px}
