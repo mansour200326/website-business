@@ -529,15 +529,15 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           })}
         </div>
 
-        {/* CONCEPTS — free concepts for UAE businesses; NOT clients */}
+        {/* CONCEPTS — preview sites for UAE businesses; NOT clients */}
         <section className="section wrap" id="concepts" data-section>
           <div className="sec-head">
-            <span className="label">Free concepts</span>
+            <span className="label">Preview sites</span>
             <span className="dot-anchor" data-dot-anchor="concepts" />
             <span className="idx">02</span>
           </div>
           <h2 className="sec-title">
-            <Kinetic text="This is what your free concept looks like." />
+            <Kinetic text="This is what your new website could look like." />
           </h2>
           <p className="concepts-note reveal-fade">
             Concepts we designed for UAE businesses from their own websites, to show each owner what
@@ -568,7 +568,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
             <span className="idx">03</span>
           </div>
           <h2 className="sec-title">
-            <Kinetic text="Pick a starting point. Every one starts with a free concept." />
+            <Kinetic text="Pick a starting point. Every one starts with seeing your new website first." />
           </h2>
           <div className="pkg-grid">
             {packages.map((pk) => (

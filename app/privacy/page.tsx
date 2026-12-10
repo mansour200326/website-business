@@ -47,6 +47,32 @@ export default function Privacy() {
               between you and Web Smith FZCO.
             </p>
 
+            <h2 id="business-outreach">Business outreach emails</h2>
+            <p>
+              We sometimes email businesses to offer our website service. We only write to addresses
+              a business publishes itself — on its own website or in a public business listing — and
+              each email links to a preview website we built for that business.
+            </p>
+            <p>
+              <strong>What we keep:</strong> the business name, that email address, the link to the
+              preview we made, and whether you replied or opted out.
+            </p>
+            <p>
+              <strong>Why:</strong> our legitimate business interest in offering a website service to
+              businesses that may want one.
+            </p>
+            <p>
+              <strong>How to opt out:</strong> reply NO to any of our emails, write to{" "}
+              <a href="mailto:optout@websmith.ae">optout@websmith.ae</a>, or use{" "}
+              <a href="/unsubscribe">websmith.ae/unsubscribe</a>. We honour every opt-out within 2
+              business days and keep the address on a suppression list so we never email it again.
+            </p>
+            <p>
+              <strong>Who we are:</strong> websmith.ae and getwebsmith.com are both run by Web Smith
+              FZCO, IFZA licence 90841, Dubai Silicon Oasis, Dubai, UAE. Contact:{" "}
+              <a href="mailto:mansour@websmith.ae">mansour@websmith.ae</a>, +971 58 546 1253.
+            </p>
+
             <h2>Questions or removal</h2>
             <p>
               Have a question about your data, or want it deleted? Email{" "}
