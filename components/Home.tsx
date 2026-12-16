@@ -102,7 +102,8 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
       } else {
         gsap.utils.toArray<HTMLElement>(".kin").forEach((k) => {
           const words = k.querySelectorAll(".kin-word");
-          gsap.set(words, { yPercent: 115 });
+          // 140% (not 115) keeps the rising words below the mask's descender padding.
+          gsap.set(words, { yPercent: 140 });
           ScrollTrigger.create({
             trigger: k,
             start: "top 78%",
@@ -411,7 +412,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
     };
   }, []);
 
-  const { hero, portfolio, concepts, packages, about, process, close, offer } = site;
+  const { hero, portfolio, packages, about, process, close, offer } = site;
 
   return (
     <div ref={rootRef}>
@@ -529,43 +530,12 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           })}
         </div>
 
-        {/* CONCEPTS — preview sites for UAE businesses; NOT clients */}
-        <section className="section wrap" id="concepts" data-section>
-          <div className="sec-head">
-            <span className="label">Preview sites</span>
-            <span className="dot-anchor" data-dot-anchor="concepts" />
-            <span className="idx">02</span>
-          </div>
-          <h2 className="sec-title">
-            <Kinetic text="This is what your new website could look like." />
-          </h2>
-          <p className="concepts-note reveal-fade">
-            Concepts we designed for UAE businesses from their own websites, to show each owner what
-            their site could be. These are concepts, not client work.
-          </p>
-          <div className="concept-grid">
-            {concepts.map((c) => (
-              <a className="concept reveal-fade" href={c.url} target="_blank" rel="noopener noreferrer" key={c.id}>
-                <span className="concept-frame">
-                  <span className="concept-tag">Concept · not a client</span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/concepts/${c.id}.webp`} alt={`Websmith concept for a ${c.title.toLowerCase()} in ${c.place}`} width={1200} height={750} loading="lazy" />
-                </span>
-                <span className="concept-title">{c.title}</span>
-                <span className="concept-place">
-                  {c.place} · <span className="sweep">Open the concept →</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-
         {/* PACKAGES */}
         <section className="section wrap" id="packages" data-section>
           <div className="sec-head">
             <span className="label">Packages</span>
             <span className="dot-anchor" data-dot-anchor="packages" />
-            <span className="idx">03</span>
+            <span className="idx">02</span>
           </div>
           <h2 className="sec-title">
             <Kinetic text="Pick a starting point. Every one starts with seeing your new website first." />
@@ -589,7 +559,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <div className="sec-head">
             <span className="label">The studio</span>
             <span className="dot-anchor" data-dot-anchor="studio" />
-            <span className="idx">04</span>
+            <span className="idx">03</span>
           </div>
           <h2 className="sec-title">
             <Kinetic text={about.title} />
