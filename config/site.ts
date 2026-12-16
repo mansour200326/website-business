@@ -34,17 +34,6 @@ export interface Package {
   price: string;
 }
 
-export interface Concept {
-  /** image at /public/concepts/${id}.webp (from ~/projects/leads/shots) */
-  id: string;
-  /** what the business is, shown as the title (not presented as a client) */
-  title: string;
-  /** where */
-  place: string;
-  /** the live concept page */
-  url: string;
-}
-
 export interface Phase {
   /** phase label, e.g. "Day 0" */
   label: string;
@@ -128,14 +117,6 @@ export const site = {
       tint: "#ECF1EE",
     },
   ] as Project[],
-
-  /** CONCEPTS — preview sites we made for UAE businesses from their own sites.
-   *  Shown ONLY as concepts, clearly labelled; these are not clients. */
-  concepts: [
-    { id: "al-qaser", title: "Steel fabrication workshop", place: "Al Quoz, Dubai", url: "https://preview.websmith.ae/al-qaser/" },
-    { id: "magic-colour", title: "Exhibition stands & kiosks", place: "Al Quoz, Dubai", url: "https://preview.websmith.ae/magic-colour/" },
-    { id: "al-salik-interiors", title: "Interior fit-out & joinery", place: "Dubai", url: "https://preview.websmith.ae/al-salik-interiors/" },
-  ] as Concept[],
 
   /** PACKAGES */
   packages: [
