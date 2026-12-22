@@ -609,7 +609,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <div className="rx-cta reveal-fade">
             <p>{receptionist.cta}</p>
             <div className="rx-cta-links">
-              <a className="btn" data-magnetic href={waLink("AI Receptionist", "receptionist")} target="_blank" rel="noopener noreferrer">
+              <a className="btn" data-magnetic href={waLink("Starter", "receptionist")} target="_blank" rel="noopener noreferrer">
                 Message on WhatsApp
               </a>
               <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("WhatsApp AI receptionist demo")}`}>

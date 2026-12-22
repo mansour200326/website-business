@@ -63,8 +63,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "Websites from $200 · live in 2 working days · see your new website first, before you pay anything",
-    line: "Websites from $200, live in 2 working days. WhatsApp AI receptionists from AED\u00a01,000 setup + AED\u00a0500/mo. See your new website first, before you pay anything.",
+    short: "Custom websites live in 2 working days · 24/7 WhatsApp AI receptionists · see your new website first, before you pay anything",
+    line: "Custom websites, live in 2 working days. 24/7 WhatsApp AI receptionists. See your new website first, before you pay anything.",
   },
 
   /** Company details for the footer (trust). */
@@ -82,7 +82,7 @@ export const site = {
   meta: {
     title: "Websmith — Websites & WhatsApp AI Receptionists, Dubai",
     description:
-      "Custom websites from $200 and 24/7 WhatsApp AI receptionists for UAE businesses. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
+      "Custom websites and 24/7 WhatsApp AI receptionists for UAE businesses. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
@@ -205,25 +205,25 @@ export const site = {
     cta: "Ask for a custom demo",
     packages: [
       {
-        name: "Founding Pilot",
-        subject: "Founding Pilot",
-        price: "AED 1,000 setup + AED 500/mo · rate locked for 6 months · limited early spots",
-        description:
-          "Early-partner WhatsApp AI receptionist setup on your business number, trained on your approved services, prices, and hours.",
-      },
-      {
-        name: "AI Receptionist",
-        subject: "AI Receptionist",
+        name: "Starter",
+        subject: "Starter",
         price: "AED 1,500 setup + AED 750/mo",
         description:
-          "A 24/7 bilingual English and Arabic WhatsApp receptionist that answers enquiries, captures booking requests, and hands complex questions straight to your team.",
+          "24/7 bilingual English and Arabic WhatsApp receptionist for a single location: answers enquiries from your approved services and prices, captures leads and booking requests, and hands complex questions straight to your team.",
       },
       {
-        name: "Website + AI Receptionist Bundle",
-        subject: "Website + AI Receptionist Bundle",
-        price: "AED 750 one-off + AED 750/mo · receptionist setup fee waived",
+        name: "Growth",
+        subject: "Growth",
+        price: "AED 2,500 setup + AED 1,450/mo",
         description:
-          "A custom Websmith website and a 24/7 WhatsApp AI receptionist, built and launched together. The receptionist setup fee is waived when bundled with a website; the website is priced as Launch, Store, or Signature.",
+          "Built for busier teams that want higher-volume handling, deeper service catalogues, richer booking/calendar workflows, and priority updates as offers change.",
+      },
+      {
+        name: "Multi-Branch",
+        subject: "Multi-Branch",
+        price: "AED 4,500 setup + AED 2,500/mo",
+        description:
+          "Multi-location WhatsApp AI receptionist routing customers by branch with location-specific hours, services, pricing, and team hand-offs.",
       },
     ] as Package[],
   },
@@ -254,7 +254,7 @@ export const site = {
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
     title: "Tell us about your business. We'll show you a working version first.",
-    support: "Websites from $200 · WhatsApp AI receptionists from AED\u00a01,000 setup + AED\u00a0500/mo · see a working version first, before you pay anything.",
+    support: "Custom websites and 24/7 WhatsApp AI receptionists · see a working version first, before you pay anything.",
     cta: "Message on WhatsApp",
   },
 
