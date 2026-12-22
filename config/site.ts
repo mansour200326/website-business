@@ -24,14 +24,16 @@ export interface Project {
 }
 
 export interface Package {
-  /** package name (Launch / Store / Signature) */
+  /** package name (Launch / Store / Signature, or an AI receptionist tier) */
   name: string;
   /** inserted into the pre-filled WhatsApp quote message */
   subject: string;
-  /** one/two-line description */
-  description: string;
-  /** price line shown on the card */
+  /** large display price, e.g. "AED 750" */
   price: string;
+  /** short meta under the price, e.g. "one-off" or "setup + AED 750/mo" */
+  priceMeta: string;
+  /** 3–4 ultra-short scannable bullets */
+  bullets: string[];
 }
 
 export interface Phase {
@@ -40,6 +42,11 @@ export interface Phase {
   /** phase title */
   title: string;
   /** phase description */
+  text: string;
+}
+
+export interface ChatLine {
+  from: "them" | "ai";
   text: string;
 }
 
@@ -58,8 +65,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "Live in 2 working days · see your new website first · message us for the price",
-    line: "Websites for UAE businesses, live in 2 working days. See your new website first, then message us for the price.",
+    short: "See a working version first",
+    line: "See your new website first, before you pay anything.",
   },
 
   /** Company details for the footer (trust). */
@@ -67,25 +74,25 @@ export const site = {
 
   /** Pre-filled WhatsApp messages. `{service}` is swapped for the package name. */
   whatsapp: {
-    general: "Hi Websmith, I'd like to see a new website for my business.",
+    general: "Hi Websmith, I'd like to see a working version for my business.",
     quoteTemplate: "Hi Websmith, I'm interested in the {service} package. Can you show me my new website first?",
+    receptionistTemplate:
+      "Hi Websmith, I'm interested in the {service} package. Can you show me a live WhatsApp AI receptionist demo for my business?",
   },
 
   /** SEO / metadata */
   meta: {
-    title: "Websmith — Independent Web Studio, Dubai",
+    title: "Websmith — Websites & WhatsApp AI Receptionists, Dubai",
     description:
-      "Websites for UAE businesses, live in 2 working days, and you see your new website first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
+      "Custom websites and 24/7 WhatsApp AI receptionists for UAE businesses. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
 
   /** HERO — the wordmark is drawn by the intro; these are the lines beneath it */
   hero: {
-    tagline: "Websites, forged properly.",
-    support:
-      "Custom design, real motion, and native Arabic — one independent studio in Dubai, no agency overhead.",
-    cta: "See my new website",
+    tagline: "Websites and WhatsApp AI receptionists.",
+    cta: "See a working version",
   },
 
   /** PORTFOLIO — exactly three projects, each a full-viewport moment */
@@ -93,7 +100,7 @@ export const site = {
     {
       slug: "sumou-jet",
       name: "Sumou Jet",
-      blurb: "Private jet charter, forged for the Gulf's most demanding travellers.",
+      blurb: "Private jet charter.",
       liveUrl: "https://sumoujet.com",
       kind: "Client",
       tint: "#EDF0F3",
@@ -101,7 +108,7 @@ export const site = {
     {
       slug: "grailhaus",
       name: "Grailhaus",
-      blurb: "A one-of-one trading-card vault where collectors make offers, not orders.",
+      blurb: "Collector trading-card vault.",
       // Live link hidden: grailhaus.com returns Cloudflare error 1014 (CNAME
       // cross-user banned). Put "https://grailhaus.com" back once DNS is fixed.
       liveUrl: "",
@@ -111,60 +118,104 @@ export const site = {
     {
       slug: "maison-padel",
       name: "Maison Padel",
-      blurb: "A private padel club in Dubai — brand, booking, and a bilingual members' world.",
+      blurb: "Private padel club.",
       liveUrl: "https://maisonpadel.ae",
       kind: "Client",
       tint: "#ECF1EE",
     },
   ] as Project[],
 
-  /** PACKAGES */
+  /** WEBSITES — the full picture, then the three website tiers */
+  websites: {
+    title: "See your site first.",
+    chips: ["Custom design", "Real motion", "Arabic & English", "Live in 2 days"],
+  },
+
+  /** WEBSITE PACKAGES */
   packages: [
     {
       name: "Launch",
       subject: "Launch",
-      price: "Ask for a quote · live in 2 working days",
-      description:
-        "A custom brand site that makes you look established from the first visit — structure, design, and content, done properly.",
+      price: "AED 750",
+      priceMeta: "one-off · live in 2 working days",
+      bullets: ["Custom brand site", "Mobile-first", "Arabic & English", "Two change rounds"],
     },
     {
       name: "Store",
       subject: "Store",
-      price: "Quoted per project",
-      description:
-        "A storefront that's ready to sell — products, payments, and a checkout that actually converts.",
+      price: "AED 1,850",
+      priceMeta: "one-off",
+      bullets: ["Products & payments", "Checkout that converts", "Mobile-first", "Arabic & English"],
     },
     {
       name: "Signature",
       subject: "Signature",
-      price: "Quoted per project",
-      description:
-        "Brand-level art direction and custom motion, built from the ground up — a site nobody scrolls past.",
+      price: "AED 3,670",
+      priceMeta: "one-off",
+      bullets: ["Art direction", "Custom motion", "Built from scratch", "Brand-level craft"],
     },
   ] as Package[],
 
+  /** WHATSAPP AI RECEPTIONIST */
+  receptionist: {
+    title: "Answers WhatsApp 24/7.",
+    chips: ["English & Arabic", "Approved prices only", "Booking requests", "Inbound only"],
+    demo: {
+      name: "Detailing studio",
+      lines: [
+        { from: "them", text: "Full detail tomorrow?" },
+        { from: "ai", text: "Yes — 4:30pm is open. Book it?" },
+        { from: "them", text: "كم السعر؟" },
+        { from: "ai", text: "Full detail is AED 350." },
+        { from: "ai", text: "Booking request sent to the team." },
+      ] as ChatLine[],
+    },
+    cta: "Try a live demo",
+    packages: [
+      {
+        name: "Starter",
+        subject: "Starter",
+        price: "AED 1,500",
+        priceMeta: "setup + AED 750/mo",
+        bullets: ["Single location", "English & Arabic", "Leads & bookings", "Team hand-off"],
+      },
+      {
+        name: "Growth",
+        subject: "Growth",
+        price: "AED 2,500",
+        priceMeta: "setup + AED 1,450/mo",
+        bullets: ["Higher volume", "Deeper catalogues", "Calendar workflows", "Priority updates"],
+      },
+      {
+        name: "Multi-Branch",
+        subject: "Multi-Branch",
+        price: "AED 4,500",
+        priceMeta: "setup + AED 2,500/mo",
+        bullets: ["Branch routing", "Local hours & prices", "Location services", "Team hand-offs"],
+      },
+    ] as Package[],
+  },
+
   /** ABOUT / PROCESS — matches the outreach offer: preview first, then 2 working days */
   about: {
-    title: "One smith. Your site live in 2 working days.",
-    body: "Websmith is one independent studio in Dubai — design, build, motion, and native Arabic under one roof. No agency overhead, no drawn-out timelines. You talk to Mansour, the person doing the work.",
+    title: "One smith. Dubai.",
   },
   process: [
-    { label: "Day 0", title: "Your new website, first", text: "We design a concept of your new site from your own content and photos. You see it before you pay anything." },
-    { label: "Day 1", title: "You approve, we build", text: "Say yes, pay by Stripe link, and we build the full site with your pages, text and photos." },
-    { label: "Day 2", title: "Live on your domain", text: "Checked on every device, then live on your own domain. Two rounds of changes included." },
+    { label: "Day 0", title: "See it first", text: "Before you pay." },
+    { label: "Day 1", title: "We build", text: "You approve." },
+    { label: "Day 2", title: "Live", text: "On your domain." },
   ] as Phase[],
 
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
-    title: "Tell us about your business. We'll show you your new website first.",
-    support: "Message us for the price · live in 2 working days · see your new website first.",
+    title: "See a working version first.",
     cta: "Message on WhatsApp",
   },
 
   /** FOOTER */
   footer: {
     legal: "Websmith is a Web Smith FZCO company",
-    terms: "Pay 50% to start (or 100% up front) by Stripe link · 2 rounds of changes included · full refund if we don't deliver the agreed site.",
+    terms: "50% to start · 2 change rounds · refund if we don't deliver.",
     copyright: "© 2026 Web Smith FZCO. All rights reserved.",
   },
 };

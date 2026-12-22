@@ -7,7 +7,7 @@ const studio = site.studioName || "the studio";
 
 export const metadata: Metadata = {
   title: `Terms — ${site.studioName || site.meta.title}`,
-  description: `The terms that govern website design and development projects with ${studio} (Web Smith FZCO).`,
+  description: `The terms that govern website design, development, and WhatsApp AI receptionist projects with ${studio} (Web Smith FZCO).`,
   alternates: { canonical: "/terms" },
 };
 
@@ -24,15 +24,15 @@ export default function Terms() {
           <div className="legal">
             <p className="lead">
               These are the plain-language terms for working with {studio}, operated by Web Smith
-              FZCO (Dubai, UAE). They cover website design and development projects. The specifics of
-              each project — scope, deliverables, timeline, and price — live in the individual
-              proposal we send you; where a proposal and these terms differ, the proposal wins.
+              FZCO (Dubai, UAE). They cover website design and development projects, and WhatsApp AI
+              receptionist projects. The specifics of each project — scope, deliverables, timeline,
+              and price — live in the individual proposal we send you; where a proposal and these
+              terms differ, the proposal wins.
             </p>
 
             {/*
               DRAFT — for Wakeel (General Counsel) to review before this goes live.
-              Terms of the Launch offer as stated by Mans on 2026-10-27 (no price on the
-              public site since 2026-12-02: the price is in the quote):
+              Terms of the Launch offer: AED 750 one-off, live in 2 working days.
               50% or 100% payment by Stripe link, 2 change rounds included, refund
               if we don't deliver the agreed site. "Up to 5 pages" and "hosting and
               domain not included unless stated" come from ~/projects/leads/config.md.
@@ -43,7 +43,7 @@ export default function Terms() {
               current site and public content. If you don&apos;t want to go ahead, you owe nothing.
             </p>
             <p>
-              If you do, the Launch website is a one-off price that we quote you before you pay: up to
+              If you do, the Launch website is AED 750 one-off: up to
               5 pages, built from the
               concept you approved. Hosting and domain are not included unless the proposal says so.
               You pay by Stripe payment link, either 50% to start and 50% before the site goes live,
@@ -57,8 +57,9 @@ export default function Terms() {
 
             <h2>The services</h2>
             <p>
-              We design and build websites. What we&apos;re building for you is described in the
-              proposal for your project — that document defines the scope and the deliverables.
+              We design and build websites, and we set up 24/7 WhatsApp AI receptionists for
+              businesses. What we&apos;re building for you is described in the proposal for your
+              project — that document defines the scope and the deliverables.
             </p>
 
             <h2>Quotes and proposals</h2>

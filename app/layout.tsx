@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
-const title = site.studioName || site.meta.title;
+const title = site.meta.title || site.studioName;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.meta.url),
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     title,
     description: site.meta.description,
     url: site.meta.url,
-    siteName: title,
+    siteName: site.studioName || title,
     locale: "en_US",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Websmith — websites, forged properly.",
+        alt: "Websmith — websites and WhatsApp AI receptionists.",
       },
     ],
   },

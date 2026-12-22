@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="f-terms">
-          {site.offer.short}. {site.footer.terms} <a href="/terms#launch-offer">Read the terms</a>.
+          {site.offer.short}. {site.footer.terms} <a href="/terms#launch-offer">Terms</a>.
         </p>
       </div>
     </footer>
