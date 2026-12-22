@@ -12,8 +12,11 @@ export default function Nav() {
           <a href="/#work" className="sweep">
             Work
           </a>
-          <a href="/#packages" className="sweep">
-            Packages
+          <a href="/#websites" className="sweep">
+            Websites
+          </a>
+          <a href="/#receptionists" className="sweep">
+            Receptionists
           </a>
           <a href="/#studio" className="sweep">
             Studio

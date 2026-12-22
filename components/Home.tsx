@@ -412,7 +412,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
     };
   }, []);
 
-  const { hero, portfolio, packages, about, process, close, offer } = site;
+  const { hero, portfolio, packages, about, process, close, offer, websites, receptionist } = site;
 
   return (
     <div ref={rootRef}>
@@ -442,6 +442,12 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <div className="hero-cta">
             <a className="btn" data-magnetic href={waLink()} target="_blank" rel="noopener noreferrer">
               {hero.cta}
+            </a>
+            <a className="tlink sweep" href="#websites">
+              Websites
+            </a>
+            <a className="tlink sweep" href="#receptionists">
+              AI receptionists
             </a>
             <a className="tlink sweep" href="#work">
               See the work
@@ -530,16 +536,26 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           })}
         </div>
 
-        {/* PACKAGES */}
-        <section className="section wrap" id="packages" data-section>
+        {/* WEBSITES */}
+        <section className="section wrap" id="websites" data-section>
+          <span id="packages" className="anchor-alias" aria-hidden="true" />
           <div className="sec-head">
-            <span className="label">Packages</span>
-            <span className="dot-anchor" data-dot-anchor="packages" />
+            <span className="label">Websites</span>
+            <span className="dot-anchor" data-dot-anchor="websites" />
             <span className="idx">02</span>
           </div>
           <h2 className="sec-title">
-            <Kinetic text="Pick a starting point. Every one starts with seeing your new website first." />
+            <Kinetic text={websites.title} />
           </h2>
+          <p className="svc-intro reveal-fade">{websites.intro}</p>
+          <div className="svc-points">
+            {websites.features.map((f) => (
+              <div className="svc-point reveal-fade" key={f.title}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            ))}
+          </div>
           <div className="pkg-grid">
             {packages.map((pk) => (
               <div className="pkg reveal-fade" key={pk.name}>
@@ -547,10 +563,62 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                 <div className="pk-price">{pk.price}</div>
                 <p>{pk.description}</p>
                 <a className="tlink sweep" href={waLink(pk.subject)} target="_blank" rel="noopener noreferrer">
-                  Get a quote →
+                  Get started →
                 </a>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* WHATSAPP AI RECEPTIONISTS */}
+        <section className="section wrap" id="receptionists" data-section>
+          <div className="sec-head">
+            <span className="label">WhatsApp AI receptionists</span>
+            <span className="dot-anchor" data-dot-anchor="receptionists" />
+            <span className="idx">03</span>
+          </div>
+          <h2 className="sec-title">
+            <Kinetic text={receptionist.title} />
+          </h2>
+          <p className="svc-intro reveal-fade">{receptionist.intro}</p>
+          <div className="rx-points">
+            {receptionist.features.map((f) => (
+              <div className="svc-point reveal-fade" key={f.title}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="pkg-grid">
+            {receptionist.packages.map((pk) => (
+              <div className="pkg reveal-fade" key={pk.name}>
+                <div className="pk-name serif">{pk.name}</div>
+                <div className="pk-price">{pk.price}</div>
+                <p>{pk.description}</p>
+                <a
+                  className="tlink sweep"
+                  href={waLink(pk.subject, "receptionist")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get started →
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="rx-cta reveal-fade">
+            <p>{receptionist.cta}</p>
+            <div className="rx-cta-links">
+              <a className="btn" data-magnetic href={waLink("AI Receptionist", "receptionist")} target="_blank" rel="noopener noreferrer">
+                Message on WhatsApp
+              </a>
+              <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("WhatsApp AI receptionist demo")}`}>
+                Email {site.email}
+              </a>
+            </div>
+            <p className="rx-cta-note">
+              WhatsApp {site.whatsappNumber} · {site.email}
+            </p>
           </div>
         </section>
 
@@ -559,7 +627,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <div className="sec-head">
             <span className="label">The studio</span>
             <span className="dot-anchor" data-dot-anchor="studio" />
-            <span className="idx">03</span>
+            <span className="idx">04</span>
           </div>
           <h2 className="sec-title">
             <Kinetic text={about.title} />

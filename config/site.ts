@@ -24,7 +24,7 @@ export interface Project {
 }
 
 export interface Package {
-  /** package name (Launch / Store / Signature) */
+  /** package name (Launch / Store / Signature, or an AI receptionist tier) */
   name: string;
   /** inserted into the pre-filled WhatsApp quote message */
   subject: string;
@@ -43,6 +43,11 @@ export interface Phase {
   text: string;
 }
 
+export interface Feature {
+  title: string;
+  text: string;
+}
+
 export const site = {
   /** Studio name for <title> / metadata. The visual wordmark is rendered separately. */
   studioName: "Websmith",
@@ -58,8 +63,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "Live in 2 working days · see your new website first · message us for the price",
-    line: "Websites for UAE businesses, live in 2 working days. See your new website first, then message us for the price.",
+    short: "Websites from $200 · live in 2 working days · see your new website first, before you pay anything",
+    line: "Websites from $200, live in 2 working days. WhatsApp AI receptionists from AED\u00a01,000 setup + AED\u00a0500/mo. See your new website first, before you pay anything.",
   },
 
   /** Company details for the footer (trust). */
@@ -67,25 +72,27 @@ export const site = {
 
   /** Pre-filled WhatsApp messages. `{service}` is swapped for the package name. */
   whatsapp: {
-    general: "Hi Websmith, I'd like to see a new website for my business.",
+    general: "Hi Websmith, I'd like to see a working version for my business.",
     quoteTemplate: "Hi Websmith, I'm interested in the {service} package. Can you show me my new website first?",
+    receptionistTemplate:
+      "Hi Websmith, I'm interested in the {service} package. Can you show me a live WhatsApp AI receptionist demo for my business?",
   },
 
   /** SEO / metadata */
   meta: {
-    title: "Websmith — Independent Web Studio, Dubai",
+    title: "Websmith — Websites & WhatsApp AI Receptionists, Dubai",
     description:
-      "Websites for UAE businesses, live in 2 working days, and you see your new website first. Custom design, real motion, Arabic and English. Websmith, a Web Smith FZCO company in Dubai.",
+      "Custom websites from $200 and 24/7 WhatsApp AI receptionists for UAE businesses. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
 
   /** HERO — the wordmark is drawn by the intro; these are the lines beneath it */
   hero: {
-    tagline: "Websites, forged properly.",
+    tagline: "Websites and WhatsApp AI receptionists.",
     support:
-      "Custom design, real motion, and native Arabic — one independent studio in Dubai, no agency overhead.",
-    cta: "See my new website",
+      "Custom websites and 24/7 WhatsApp AI receptionists for businesses — one independent studio in Dubai, no agency overhead. See a working version for your business before you pay.",
+    cta: "See a working version",
   },
 
   /** PORTFOLIO — exactly three projects, each a full-viewport moment */
@@ -118,53 +125,144 @@ export const site = {
     },
   ] as Project[],
 
-  /** PACKAGES */
+  /** WEBSITES — the full picture, then the three website tiers */
+  websites: {
+    title: "Every Websmith website, from first visit to launch.",
+    intro:
+      "A custom site that makes the business look established, works on every phone, and speaks Arabic and English. You see a working concept built from your own business before you pay anything.",
+    features: [
+      {
+        title: "Custom design, real motion",
+        text: "Mobile-first, with native Arabic and English — a site built for how UAE customers actually browse.",
+      },
+      {
+        title: "See it before you pay",
+        text: "We build a working concept from your own business, content, and photos. You review it first.",
+      },
+      {
+        title: "Live in 2 working days",
+        text: "On your domain, checked on every device, with two rounds of changes included.",
+      },
+    ] as Feature[],
+  },
+
+  /** WEBSITE PACKAGES */
   packages: [
     {
       name: "Launch",
       subject: "Launch",
-      price: "Ask for a quote · live in 2 working days",
+      price: "$200 · one-off · live in 2 working days",
       description:
         "A custom brand site that makes you look established from the first visit — structure, design, and content, done properly.",
     },
     {
       name: "Store",
       subject: "Store",
-      price: "Quoted per project",
+      price: "$500 · one-off",
       description:
         "A storefront that's ready to sell — products, payments, and a checkout that actually converts.",
     },
     {
       name: "Signature",
       subject: "Signature",
-      price: "Quoted per project",
+      price: "$1,000 · one-off",
       description:
         "Brand-level art direction and custom motion, built from the ground up — a site nobody scrolls past.",
     },
   ] as Package[],
 
+  /** WHATSAPP AI RECEPTIONIST */
+  receptionist: {
+    title: "A 24/7 WhatsApp receptionist that never invents a price.",
+    intro:
+      "Customers message your business number. The receptionist replies in natural English and Arabic, day or night, using only the services, prices, and hours you approved.",
+    features: [
+      {
+        title: "Replies 24/7, in English and Arabic",
+        text: "Natural WhatsApp conversations at any hour, so an enquiry never waits until morning.",
+      },
+      {
+        title: "Trained on your approved details",
+        text: "Services, prices, and hours only. It never invents a price, a policy, or an opening time.",
+      },
+      {
+        title: "Bookings in, complex questions to you",
+        text: "It captures booking requests and hands anything that needs a person straight to your team.",
+      },
+      {
+        title: "Inbound only",
+        text: "It answers customers who message you. No outbound blasts, no spam.",
+      },
+      {
+        title: "See a live demo first",
+        text: "We build an interactive demo for your business so you can try it before you pay.",
+      },
+      {
+        title: "Built for service businesses",
+        text: "Garages and detailing studios, home maintenance, salons, barbershops, spas, gyms, and padel clubs.",
+      },
+    ] as Feature[],
+    cta: "Ask for a custom demo",
+    packages: [
+      {
+        name: "Founding Pilot",
+        subject: "Founding Pilot",
+        price: "AED 1,000 setup + AED 500/mo · rate locked for 6 months · limited early spots",
+        description:
+          "Early-partner WhatsApp AI receptionist setup on your business number, trained on your approved services, prices, and hours.",
+      },
+      {
+        name: "AI Receptionist",
+        subject: "AI Receptionist",
+        price: "AED 1,500 setup + AED 750/mo",
+        description:
+          "A 24/7 bilingual English and Arabic WhatsApp receptionist that answers enquiries, captures booking requests, and hands complex questions straight to your team.",
+      },
+      {
+        name: "Website + AI Receptionist Bundle",
+        subject: "Website + AI Receptionist Bundle",
+        price: "AED 750 one-off + AED 750/mo · receptionist setup fee waived",
+        description:
+          "A custom Websmith website and a 24/7 WhatsApp AI receptionist, built and launched together. The receptionist setup fee is waived when bundled with a website; the website is priced as Launch, Store, or Signature.",
+      },
+    ] as Package[],
+  },
+
   /** ABOUT / PROCESS — matches the outreach offer: preview first, then 2 working days */
   about: {
-    title: "One smith. Your site live in 2 working days.",
-    body: "Websmith is one independent studio in Dubai — design, build, motion, and native Arabic under one roof. No agency overhead, no drawn-out timelines. You talk to Mansour, the person doing the work.",
+    title: "One smith. Websites and receptionists, built properly.",
+    body: "Websmith is one independent studio in Dubai — custom websites and WhatsApp AI receptionists under one roof. No agency overhead, no drawn-out timelines. You talk to Mansour, the person doing the work. For a website, you see your new site first and it goes live in 2 working days. For a receptionist, you try a live demo built for your business before you pay.",
   },
   process: [
-    { label: "Day 0", title: "Your new website, first", text: "We design a concept of your new site from your own content and photos. You see it before you pay anything." },
-    { label: "Day 1", title: "You approve, we build", text: "Say yes, pay by Stripe link, and we build the full site with your pages, text and photos." },
-    { label: "Day 2", title: "Live on your domain", text: "Checked on every device, then live on your own domain. Two rounds of changes included." },
+    {
+      label: "Day 0",
+      title: "Your new website, first",
+      text: "We design a concept of your new site from your own content and photos. You see it before you pay anything.",
+    },
+    {
+      label: "Day 1",
+      title: "You approve, we build",
+      text: "Say yes, pay by Stripe link, and we build the full site with your pages, text and photos.",
+    },
+    {
+      label: "Day 2",
+      title: "Live on your domain",
+      text: "Checked on every device, then live on your own domain. Two rounds of changes included.",
+    },
   ] as Phase[],
 
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
-    title: "Tell us about your business. We'll show you your new website first.",
-    support: "Message us for the price · live in 2 working days · see your new website first.",
+    title: "Tell us about your business. We'll show you a working version first.",
+    support: "Websites from $200 · WhatsApp AI receptionists from AED\u00a01,000 setup + AED\u00a0500/mo · see a working version first, before you pay anything.",
     cta: "Message on WhatsApp",
   },
 
   /** FOOTER */
   footer: {
     legal: "Websmith is a Web Smith FZCO company",
-    terms: "Pay 50% to start (or 100% up front) by Stripe link · 2 rounds of changes included · full refund if we don't deliver the agreed site.",
+    terms:
+      "Pay 50% to start (or 100% up front) by Stripe link · 2 rounds of changes included · full refund if we don't deliver the agreed site.",
     copyright: "© 2026 Web Smith FZCO. All rights reserved.",
   },
 };

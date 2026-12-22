@@ -1,5 +1,7 @@
 import { site } from "@/config/site";
 
+export type WhatsAppKind = "website" | "receptionist";
+
 /**
  * Build a wa.me link from the configured WhatsApp number with a pre-filled
  * message. Pass a service subject to name it in the message.
@@ -8,10 +10,9 @@ import { site } from "@/config/site";
  * "+971 58 546 1253" → https://wa.me/971585461253. The number lives in
  * config/site.ts.
  */
-export function waLink(subject?: string): string {
+export function waLink(subject?: string, kind: WhatsAppKind = "website"): string {
   const digits = site.whatsappNumber.replace(/\D/g, "");
-  const message = subject
-    ? site.whatsapp.quoteTemplate.replace("{service}", subject)
-    : site.whatsapp.general;
+  const template = kind === "receptionist" ? site.whatsapp.receptionistTemplate : site.whatsapp.quoteTemplate;
+  const message = subject ? template.replace("{service}", subject) : site.whatsapp.general;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

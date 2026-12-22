@@ -1,7 +1,8 @@
-# Websmith — Independent Web Studio, Dubai
+# Websmith — Websites & WhatsApp AI Receptionists, Dubai
 
-A single-page portfolio/services site for **Websmith**, an independent web
-design studio in Dubai (a Web Smith FZCO company). Built with **Next.js 14
+A single-page portfolio/services site for **Websmith**, an independent studio
+in Dubai (a Web Smith FZCO company) that builds custom websites and 24/7
+WhatsApp AI receptionists. Built with **Next.js 14
 (App Router) + TypeScript** and **GSAP + ScrollTrigger** — "The Living Period":
 the cyan dot from the "Websmith." wordmark writes the name on first load, then
 travels down the page as you scroll, docking beside each section title and
@@ -24,7 +25,7 @@ npm start        # serve the production build
 ## Configuration — everything lives in `config/site.ts`
 
 `config/site.ts` is the **single source of truth**. Changing it updates the
-whole site — copy, projects, pricing, reel, footer, and SEO.
+whole site — copy, projects, package prices, reel, footer, and SEO.
 
 ### Set the studio name
 
@@ -51,7 +52,7 @@ export const site = {
 };
 ```
 
-Every CTA (the hero "Start on WhatsApp" button, each package "Get a quote →"
+Every CTA (the hero WhatsApp button, each package "Get started →"
 link, and the closing "Message on WhatsApp" button) builds a
 [`wa.me`](https://wa.me) link from this number with a pre-filled message — the
 package links name the package. Use full international format; the number is
@@ -60,8 +61,8 @@ reduced to digits for the link (e.g. `+971 58 546 1253` →
 
 ### Everything else
 
-`config/site.ts` also holds the services (`name`, `subject`, `description` —
-plain language, no prices), work scenes (`slug`, `wno`, `title`, `meta`,
+`config/site.ts` also holds the services (`name`, `subject`, `description`,
+`price`), work scenes (`slug`, `wno`, `title`, `meta`,
 `description`, `hue`, `hue2`), the ruled section headers, process steps, the
 bilingual panel, footer, and SEO metadata. Each field is documented inline in
 that file.
@@ -78,7 +79,7 @@ app/
 components/
   Home.tsx          # the homepage: all sections + GSAP/ScrollTrigger choreography
   Nav.tsx  Footer.tsx  Logo.tsx
-config/site.ts      # ← single source of truth (hero, portfolio, packages, about, close)
+config/site.ts      # ← single source of truth (hero, portfolio, websites, receptionists, about, close)
 lib/whatsapp.ts     # builds wa.me links from the config
 lib/portfolio.ts    # resolves each portfolio screenshot (.jpg/.jpeg/.png) + intrinsic size
 public/portfolio/   # project screenshots (see public/portfolio/README.md)
