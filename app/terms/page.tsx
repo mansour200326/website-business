@@ -7,7 +7,7 @@ const studio = site.studioName || "the studio";
 
 export const metadata: Metadata = {
   title: `Terms — ${site.studioName || site.meta.title}`,
-  description: `The terms that govern website design, development, and WhatsApp AI receptionist projects with ${studio} (Web Smith FZCO).`,
+  description: `The terms that govern website design, development, and AI Concierge projects with ${studio} (Web Smith FZCO).`,
   alternates: { canonical: "/terms" },
 };
 
@@ -24,8 +24,8 @@ export default function Terms() {
           <div className="legal">
             <p className="lead">
               These are the plain-language terms for working with {studio}, operated by Web Smith
-              FZCO (Dubai, UAE). They cover website design and development projects, and WhatsApp AI
-              receptionist projects. The specifics of each project — scope, deliverables, timeline,
+              FZCO (Dubai, UAE). They cover website design and development projects, and AI
+              Concierge projects. The specifics of each project — scope, deliverables, timeline,
               and price — live in the individual proposal we send you; where a proposal and these
               terms differ, the proposal wins.
             </p>
@@ -57,8 +57,8 @@ export default function Terms() {
 
             <h2>The services</h2>
             <p>
-              We design and build websites, and we set up 24/7 WhatsApp AI receptionists for
-              businesses. What we&apos;re building for you is described in the proposal for your
+              We design and build websites, and we set up 24/7 AI Concierge for WhatsApp and
+              Instagram DMs. What we&apos;re building for you is described in the proposal for your
               project — that document defines the scope and the deliverables.
             </p>
 

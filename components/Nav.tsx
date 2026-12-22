@@ -16,7 +16,7 @@ export default function Nav() {
             Websites
           </a>
           <a href="/#receptionists" className="sweep">
-            Receptionists
+            AI Concierge
           </a>
           <a href="/#studio" className="sweep">
             Studio
