@@ -24,7 +24,7 @@ export interface Project {
 }
 
 export interface Package {
-  /** package name (Launch / Store / Signature, or an AI receptionist tier) */
+  /** package name (Launch / Store / Signature, or an AI Concierge tier) */
   name: string;
   /** inserted into the pre-filled WhatsApp quote message */
   subject: string;
@@ -77,21 +77,21 @@ export const site = {
     general: "Hi Websmith, I'd like to see a working version for my business.",
     quoteTemplate: "Hi Websmith, I'm interested in the {service} package. Can you show me my new website first?",
     receptionistTemplate:
-      "Hi Websmith, I'm interested in the {service} package. Can you show me a live WhatsApp AI receptionist demo for my business?",
+      "Hi Websmith, I'm interested in the {service} package. Can you show me a live AI Concierge demo for my business?",
   },
 
   /** SEO / metadata */
   meta: {
-    title: "Websmith — Websites & WhatsApp AI Receptionists, Dubai",
+    title: "Websmith — Websites & AI Concierge, Dubai",
     description:
-      "Custom websites and 24/7 WhatsApp AI receptionists for UAE businesses. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
+      "Custom websites and 24/7 AI Concierge for WhatsApp & Instagram. See your new website first, before you pay anything. Websmith, a Web Smith FZCO company in Dubai.",
     url: "https://websmith.ae",
     themeColor: "#F6F4EF",
   },
 
   /** HERO — the wordmark is drawn by the intro; these are the lines beneath it */
   hero: {
-    tagline: "Websites and WhatsApp AI receptionists.",
+    tagline: "Websites and AI Concierge.",
     cta: "See a working version",
   },
 
@@ -156,10 +156,10 @@ export const site = {
     },
   ] as Package[],
 
-  /** WHATSAPP AI RECEPTIONIST */
+  /** AI CONCIERGE — WhatsApp & Instagram DMs */
   receptionist: {
-    title: "Answers WhatsApp 24/7.",
-    chips: ["English & Arabic", "Approved prices only", "Booking requests", "Inbound only"],
+    title: "WhatsApp & Instagram, 24/7.",
+    chips: ["WhatsApp & Instagram", "English & Arabic", "Approved prices only", "Booking requests", "Inbound only"],
     demo: {
       name: "Detailing studio",
       lines: [

@@ -1,8 +1,8 @@
-# Websmith — Websites & WhatsApp AI Receptionists, Dubai
+# Websmith — Websites & AI Concierge, Dubai
 
 A single-page portfolio/services site for **Websmith**, an independent studio
 in Dubai (a Web Smith FZCO company) that builds custom websites and 24/7
-WhatsApp AI receptionists. Built with **Next.js 14
+AI Concierge for WhatsApp & Instagram. Built with **Next.js 14
 (App Router) + TypeScript** and **GSAP + ScrollTrigger** — "The Living Period":
 the cyan dot from the "Websmith." wordmark writes the name on first load, then
 travels down the page as you scroll, docking beside each section title and
@@ -79,7 +79,7 @@ app/
 components/
   Home.tsx          # the homepage: all sections + GSAP/ScrollTrigger choreography
   Nav.tsx  Footer.tsx  Logo.tsx
-config/site.ts      # ← single source of truth (hero, portfolio, websites, receptionists, about, close)
+config/site.ts      # ← single source of truth (hero, portfolio, websites, AI Concierge, about, close)
 lib/whatsapp.ts     # builds wa.me links from the config
 lib/portfolio.ts    # resolves each portfolio screenshot (.jpg/.jpeg/.png) + intrinsic size
 public/portfolio/   # project screenshots (see public/portfolio/README.md)

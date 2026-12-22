@@ -22,7 +22,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Websmith — websites and WhatsApp AI receptionists.",
+        alt: "Websmith — websites and AI Concierge.",
       },
     ],
   },

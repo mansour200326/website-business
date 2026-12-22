@@ -446,7 +446,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
               Websites
             </a>
             <a className="tlink sweep" href="#receptionists">
-              AI receptionists
+              AI Concierge
             </a>
             <a className="tlink sweep" href="#work">
               See the work
@@ -574,10 +574,10 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           </div>
         </section>
 
-        {/* WHATSAPP AI RECEPTIONISTS */}
+        {/* AI CONCIERGE */}
         <section className="section wrap" id="receptionists" data-section>
           <div className="sec-head">
-            <span className="label">WhatsApp AI receptionists</span>
+            <span className="label">AI Concierge</span>
             <span className="dot-anchor" data-dot-anchor="receptionists" />
             <span className="idx">03</span>
           </div>
@@ -592,7 +592,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
             ))}
           </div>
           <div className="rx-show reveal-fade">
-            <div className="rx-phone" aria-label="WhatsApp receptionist demo">
+            <div className="rx-phone" aria-label="AI Concierge demo">
               <div className="rx-phone-bar">
                 <span className="rx-phone-dot" />
                 {receptionist.demo.name}
@@ -609,7 +609,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
               <a className="btn" data-magnetic href={waLink("Starter", "receptionist")} target="_blank" rel="noopener noreferrer">
                 {receptionist.cta}
               </a>
-              <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("WhatsApp AI receptionist demo")}`}>
+              <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("AI Concierge demo")}`}>
                 Email {site.email}
               </a>
             </div>

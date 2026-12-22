@@ -49,7 +49,7 @@ export default function Privacy() {
 
             <h2 id="business-outreach">Business outreach emails</h2>
             <p>
-              We sometimes email businesses to offer our website and WhatsApp AI receptionist
+              We sometimes email businesses to offer our website and AI Concierge
               services. We only write to addresses a business publishes itself — on its own website
               or in a public business listing — and each email links to a preview we built for that
               business, and to websmith.ae so you can see the full studio.
@@ -60,7 +60,7 @@ export default function Privacy() {
             </p>
             <p>
               <strong>Why:</strong> our legitimate business interest in offering website and
-              WhatsApp AI receptionist services to businesses that may want them.
+              AI Concierge services to businesses that may want them.
             </p>
             <p>
               <strong>How to opt out:</strong> reply NO to any of our emails, write to{" "}
