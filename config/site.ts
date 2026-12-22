@@ -28,10 +28,12 @@ export interface Package {
   name: string;
   /** inserted into the pre-filled WhatsApp quote message */
   subject: string;
-  /** one/two-line description */
-  description: string;
-  /** price line shown on the card */
+  /** large display price, e.g. "AED 750" */
   price: string;
+  /** short meta under the price, e.g. "one-off" or "setup + AED 750/mo" */
+  priceMeta: string;
+  /** 3–4 ultra-short scannable bullets */
+  bullets: string[];
 }
 
 export interface Phase {
@@ -43,8 +45,8 @@ export interface Phase {
   text: string;
 }
 
-export interface Feature {
-  title: string;
+export interface ChatLine {
+  from: "them" | "ai";
   text: string;
 }
 
@@ -63,8 +65,8 @@ export const site = {
 
   /** The offer, exactly as in the outreach emails. */
   offer: {
-    short: "Custom websites live in 2 working days · 24/7 WhatsApp AI receptionists · see your new website first, before you pay anything",
-    line: "Custom websites, live in 2 working days. 24/7 WhatsApp AI receptionists. See your new website first, before you pay anything.",
+    short: "See a working version first",
+    line: "See your new website first, before you pay anything.",
   },
 
   /** Company details for the footer (trust). */
@@ -90,8 +92,6 @@ export const site = {
   /** HERO — the wordmark is drawn by the intro; these are the lines beneath it */
   hero: {
     tagline: "Websites and WhatsApp AI receptionists.",
-    support:
-      "Custom websites and 24/7 WhatsApp AI receptionists for businesses — one independent studio in Dubai, no agency overhead. See a working version for your business before you pay.",
     cta: "See a working version",
   },
 
@@ -100,7 +100,7 @@ export const site = {
     {
       slug: "sumou-jet",
       name: "Sumou Jet",
-      blurb: "Private jet charter, forged for the Gulf's most demanding travellers.",
+      blurb: "Private jet charter.",
       liveUrl: "https://sumoujet.com",
       kind: "Client",
       tint: "#EDF0F3",
@@ -108,7 +108,7 @@ export const site = {
     {
       slug: "grailhaus",
       name: "Grailhaus",
-      blurb: "A one-of-one trading-card vault where collectors make offers, not orders.",
+      blurb: "Collector trading-card vault.",
       // Live link hidden: grailhaus.com returns Cloudflare error 1014 (CNAME
       // cross-user banned). Put "https://grailhaus.com" back once DNS is fixed.
       liveUrl: "",
@@ -118,7 +118,7 @@ export const site = {
     {
       slug: "maison-padel",
       name: "Maison Padel",
-      blurb: "A private padel club in Dubai — brand, booking, and a bilingual members' world.",
+      blurb: "Private padel club.",
       liveUrl: "https://maisonpadel.ae",
       kind: "Client",
       tint: "#ECF1EE",
@@ -127,23 +127,8 @@ export const site = {
 
   /** WEBSITES — the full picture, then the three website tiers */
   websites: {
-    title: "Every Websmith website, from first visit to launch.",
-    intro:
-      "A custom site that makes the business look established, works on every phone, and speaks Arabic and English. You see a working concept built from your own business before you pay anything.",
-    features: [
-      {
-        title: "Custom design, real motion",
-        text: "Mobile-first, with native Arabic and English — a site built for how UAE customers actually browse.",
-      },
-      {
-        title: "See it before you pay",
-        text: "We build a working concept from your own business, content, and photos. You review it first.",
-      },
-      {
-        title: "Live in 2 working days",
-        text: "On your domain, checked on every device, with two rounds of changes included.",
-      },
-    ] as Feature[],
+    title: "See your site first.",
+    chips: ["Custom design", "Real motion", "Arabic & English", "Live in 2 days"],
   },
 
   /** WEBSITE PACKAGES */
@@ -151,118 +136,86 @@ export const site = {
     {
       name: "Launch",
       subject: "Launch",
-      price: "$200 · one-off · live in 2 working days",
-      description:
-        "A custom brand site that makes you look established from the first visit — structure, design, and content, done properly.",
+      price: "AED 750",
+      priceMeta: "one-off · live in 2 working days",
+      bullets: ["Custom brand site", "Mobile-first", "Arabic & English", "Two change rounds"],
     },
     {
       name: "Store",
       subject: "Store",
-      price: "$500 · one-off",
-      description:
-        "A storefront that's ready to sell — products, payments, and a checkout that actually converts.",
+      price: "AED 1,850",
+      priceMeta: "one-off",
+      bullets: ["Products & payments", "Checkout that converts", "Mobile-first", "Arabic & English"],
     },
     {
       name: "Signature",
       subject: "Signature",
-      price: "$1,000 · one-off",
-      description:
-        "Brand-level art direction and custom motion, built from the ground up — a site nobody scrolls past.",
+      price: "AED 3,670",
+      priceMeta: "one-off",
+      bullets: ["Art direction", "Custom motion", "Built from scratch", "Brand-level craft"],
     },
   ] as Package[],
 
   /** WHATSAPP AI RECEPTIONIST */
   receptionist: {
-    title: "A 24/7 WhatsApp receptionist that never invents a price.",
-    intro:
-      "Customers message your business number. The receptionist replies in natural English and Arabic, day or night, using only the services, prices, and hours you approved.",
-    features: [
-      {
-        title: "Replies 24/7, in English and Arabic",
-        text: "Natural WhatsApp conversations at any hour, so an enquiry never waits until morning.",
-      },
-      {
-        title: "Trained on your approved details",
-        text: "Services, prices, and hours only. It never invents a price, a policy, or an opening time.",
-      },
-      {
-        title: "Bookings in, complex questions to you",
-        text: "It captures booking requests and hands anything that needs a person straight to your team.",
-      },
-      {
-        title: "Inbound only",
-        text: "It answers customers who message you. No outbound blasts, no spam.",
-      },
-      {
-        title: "See a live demo first",
-        text: "We build an interactive demo for your business so you can try it before you pay.",
-      },
-      {
-        title: "Built for service businesses",
-        text: "Garages and detailing studios, home maintenance, salons, barbershops, spas, gyms, and padel clubs.",
-      },
-    ] as Feature[],
-    cta: "Ask for a custom demo",
+    title: "Answers WhatsApp 24/7.",
+    chips: ["English & Arabic", "Approved prices only", "Booking requests", "Inbound only"],
+    demo: {
+      name: "Detailing studio",
+      lines: [
+        { from: "them", text: "Full detail tomorrow?" },
+        { from: "ai", text: "Yes — 4:30pm is open. Book it?" },
+        { from: "them", text: "كم السعر؟" },
+        { from: "ai", text: "Full detail is AED 350." },
+        { from: "ai", text: "Booking request sent to the team." },
+      ] as ChatLine[],
+    },
+    cta: "Try a live demo",
     packages: [
       {
         name: "Starter",
         subject: "Starter",
-        price: "AED 1,500 setup + AED 750/mo",
-        description:
-          "24/7 bilingual English and Arabic WhatsApp receptionist for a single location: answers enquiries from your approved services and prices, captures leads and booking requests, and hands complex questions straight to your team.",
+        price: "AED 1,500",
+        priceMeta: "setup + AED 750/mo",
+        bullets: ["Single location", "English & Arabic", "Leads & bookings", "Team hand-off"],
       },
       {
         name: "Growth",
         subject: "Growth",
-        price: "AED 2,500 setup + AED 1,450/mo",
-        description:
-          "Built for busier teams that want higher-volume handling, deeper service catalogues, richer booking/calendar workflows, and priority updates as offers change.",
+        price: "AED 2,500",
+        priceMeta: "setup + AED 1,450/mo",
+        bullets: ["Higher volume", "Deeper catalogues", "Calendar workflows", "Priority updates"],
       },
       {
         name: "Multi-Branch",
         subject: "Multi-Branch",
-        price: "AED 4,500 setup + AED 2,500/mo",
-        description:
-          "Multi-location WhatsApp AI receptionist routing customers by branch with location-specific hours, services, pricing, and team hand-offs.",
+        price: "AED 4,500",
+        priceMeta: "setup + AED 2,500/mo",
+        bullets: ["Branch routing", "Local hours & prices", "Location services", "Team hand-offs"],
       },
     ] as Package[],
   },
 
   /** ABOUT / PROCESS — matches the outreach offer: preview first, then 2 working days */
   about: {
-    title: "One smith. Websites and receptionists, built properly.",
-    body: "Websmith is one independent studio in Dubai — custom websites and WhatsApp AI receptionists under one roof. No agency overhead, no drawn-out timelines. You talk to Mansour, the person doing the work. For a website, you see your new site first and it goes live in 2 working days. For a receptionist, you try a live demo built for your business before you pay.",
+    title: "One smith. Dubai.",
   },
   process: [
-    {
-      label: "Day 0",
-      title: "Your new website, first",
-      text: "We design a concept of your new site from your own content and photos. You see it before you pay anything.",
-    },
-    {
-      label: "Day 1",
-      title: "You approve, we build",
-      text: "Say yes, pay by Stripe link, and we build the full site with your pages, text and photos.",
-    },
-    {
-      label: "Day 2",
-      title: "Live on your domain",
-      text: "Checked on every device, then live on your own domain. Two rounds of changes included.",
-    },
+    { label: "Day 0", title: "See it first", text: "Before you pay." },
+    { label: "Day 1", title: "We build", text: "You approve." },
+    { label: "Day 2", title: "Live", text: "On your domain." },
   ] as Phase[],
 
   /** CLOSE — where the dot lands, in the WhatsApp CTA */
   close: {
-    title: "Tell us about your business. We'll show you a working version first.",
-    support: "Custom websites and 24/7 WhatsApp AI receptionists · see a working version first, before you pay anything.",
+    title: "See a working version first.",
     cta: "Message on WhatsApp",
   },
 
   /** FOOTER */
   footer: {
     legal: "Websmith is a Web Smith FZCO company",
-    terms:
-      "Pay 50% to start (or 100% up front) by Stripe link · 2 rounds of changes included · full refund if we don't deliver the agreed site.",
+    terms: "50% to start · 2 change rounds · refund if we don't deliver.",
     copyright: "© 2026 Web Smith FZCO. All rights reserved.",
   },
 };

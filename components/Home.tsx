@@ -437,7 +437,6 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
             </span>
           </h1>
           <p className="hero-tagline">{hero.tagline}</p>
-          <p className="hero-support">{hero.support}</p>
           <p className="hero-offer">{offer.line}</p>
           <div className="hero-cta">
             <a className="btn" data-magnetic href={waLink()} target="_blank" rel="noopener noreferrer">
@@ -547,21 +546,26 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <h2 className="sec-title">
             <Kinetic text={websites.title} />
           </h2>
-          <p className="svc-intro reveal-fade">{websites.intro}</p>
-          <div className="svc-points">
-            {websites.features.map((f) => (
-              <div className="svc-point reveal-fade" key={f.title}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
+          <div className="svc-chips reveal-fade">
+            {websites.chips.map((chip) => (
+              <span className="svc-chip" key={chip}>
+                {chip}
+              </span>
             ))}
           </div>
           <div className="pkg-grid">
             {packages.map((pk) => (
               <div className="pkg reveal-fade" key={pk.name}>
                 <div className="pk-name serif">{pk.name}</div>
-                <div className="pk-price">{pk.price}</div>
-                <p>{pk.description}</p>
+                <div className="pk-price">
+                  <span className="pk-amount">{pk.price}</span>
+                  <span className="pk-meta">{pk.priceMeta}</span>
+                </div>
+                <ul className="pk-bullets">
+                  {pk.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
                 <a className="tlink sweep" href={waLink(pk.subject)} target="_blank" rel="noopener noreferrer">
                   Get started →
                 </a>
@@ -580,21 +584,49 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <h2 className="sec-title">
             <Kinetic text={receptionist.title} />
           </h2>
-          <p className="svc-intro reveal-fade">{receptionist.intro}</p>
-          <div className="rx-points">
-            {receptionist.features.map((f) => (
-              <div className="svc-point reveal-fade" key={f.title}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
+          <div className="svc-chips reveal-fade">
+            {receptionist.chips.map((chip) => (
+              <span className="svc-chip" key={chip}>
+                {chip}
+              </span>
             ))}
+          </div>
+          <div className="rx-show reveal-fade">
+            <div className="rx-phone" aria-label="WhatsApp receptionist demo">
+              <div className="rx-phone-bar">
+                <span className="rx-phone-dot" />
+                {receptionist.demo.name}
+              </div>
+              <div className="rx-chat">
+                {receptionist.demo.lines.map((line, i) => (
+                  <p className={`rx-bubble ${line.from}`} key={i}>
+                    {line.text}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div className="rx-show-cta">
+              <a className="btn" data-magnetic href={waLink("Starter", "receptionist")} target="_blank" rel="noopener noreferrer">
+                {receptionist.cta}
+              </a>
+              <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("WhatsApp AI receptionist demo")}`}>
+                Email {site.email}
+              </a>
+            </div>
           </div>
           <div className="pkg-grid">
             {receptionist.packages.map((pk) => (
               <div className="pkg reveal-fade" key={pk.name}>
                 <div className="pk-name serif">{pk.name}</div>
-                <div className="pk-price">{pk.price}</div>
-                <p>{pk.description}</p>
+                <div className="pk-price">
+                  <span className="pk-amount">{pk.price}</span>
+                  <span className="pk-meta">{pk.priceMeta}</span>
+                </div>
+                <ul className="pk-bullets">
+                  {pk.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
                 <a
                   className="tlink sweep"
                   href={waLink(pk.subject, "receptionist")}
@@ -605,20 +637,6 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                 </a>
               </div>
             ))}
-          </div>
-          <div className="rx-cta reveal-fade">
-            <p>{receptionist.cta}</p>
-            <div className="rx-cta-links">
-              <a className="btn" data-magnetic href={waLink("Starter", "receptionist")} target="_blank" rel="noopener noreferrer">
-                Message on WhatsApp
-              </a>
-              <a className="tlink sweep" href={`mailto:${site.email}?subject=${encodeURIComponent("WhatsApp AI receptionist demo")}`}>
-                Email {site.email}
-              </a>
-            </div>
-            <p className="rx-cta-note">
-              WhatsApp {site.whatsappNumber} · {site.email}
-            </p>
           </div>
         </section>
 
@@ -632,7 +650,6 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <h2 className="sec-title">
             <Kinetic text={about.title} />
           </h2>
-          <p className="about-body reveal-fade">{about.body}</p>
           <div className="steps">
             {process.map((s) => (
               <div className="step reveal-fade" key={s.label}>
@@ -649,7 +666,6 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           <h2 className="close-title">
             <Kinetic text={close.title} />
           </h2>
-          <p className="close-support reveal-fade">{close.support}</p>
           <div className="close-cta">
             <a className="btn" data-magnetic href={waLink()} target="_blank" rel="noopener noreferrer">
               <span className="slot" data-dot-anchor="close" aria-hidden="true" />
