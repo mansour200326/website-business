@@ -622,6 +622,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                   <span className="pk-amount">{pk.price}</span>
                   <span className="pk-meta">{pk.priceMeta}</span>
                 </div>
+                {pk.lead ? <p className="pk-lead">{pk.lead}</p> : null}
                 <ul className="pk-bullets">
                   {pk.bullets.map((b) => (
                     <li key={b}>{b}</li>

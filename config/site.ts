@@ -32,7 +32,9 @@ export interface Package {
   price: string;
   /** short meta under the price, e.g. "one-off" or "setup + AED 750/mo" */
   priceMeta: string;
-  /** 3–4 ultra-short scannable bullets */
+  /** optional line above the bullets, e.g. "Everything in Starter, plus" */
+  lead?: string;
+  /** ultra-short scannable bullets */
   bullets: string[];
 }
 
@@ -177,21 +179,47 @@ export const site = {
         subject: "Starter",
         price: "AED 1,500",
         priceMeta: "setup + AED 750/mo",
-        bullets: ["Single location", "English & Arabic", "Leads & bookings", "Team hand-off"],
+        bullets: [
+          "One location",
+          "24/7 WhatsApp & Instagram",
+          "English & Arabic",
+          "Approved prices, services, hours",
+          "Leads saved for your team",
+          "Booking request or your link",
+          "Instant team hand-off",
+          "1,500 conversations / month",
+          "1 catalogue update / month",
+        ],
       },
       {
         name: "Growth",
         subject: "Growth",
         price: "AED 2,500",
         priceMeta: "setup + AED 1,450/mo",
-        bullets: ["Higher volume", "Deeper catalogues", "Calendar workflows", "Priority updates"],
+        lead: "Everything in Starter, plus",
+        bullets: [
+          "Live booking: Google, Cal.com, Fresha",
+          "Missed-inquiry follow-up in 24h",
+          "Monthly review and tuning",
+          "4,000 conversations / month",
+          "Deeper service catalogues",
+          "Priority catalogue updates",
+        ],
       },
       {
         name: "Multi-Branch",
         subject: "Multi-Branch",
         price: "AED 4,500",
         priceMeta: "setup + AED 2,500/mo",
-        bullets: ["Branch routing", "Local hours & prices", "Location services", "Team hand-offs"],
+        lead: "Everything in Growth, plus",
+        bullets: [
+          "Several branches",
+          "Routes to the right branch",
+          "Hours, prices, services per branch",
+          "CRM or POS, scoped per client",
+          "Priority support",
+          "Quarterly review",
+        ],
       },
     ] as Package[],
   },
