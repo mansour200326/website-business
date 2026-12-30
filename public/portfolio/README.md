@@ -1,17 +1,19 @@
 # Portfolio media
 
-Exactly three projects. Each portfolio moment plays a short **screen recording**
-of the real site (its opening animation + a scroll) inside a browser frame. The
-clip is lazy-loaded and plays only while the section is on screen; a poster still
-shows until it plays and stays as the fallback.
+Each portfolio moment shows the real client site inside a browser frame.
+Projects with screen recordings play a short clip (opening animation + a scroll);
+the clip is lazy-loaded and plays only while the section is on screen. A poster
+still shows until it plays and stays as the fallback. A project without video
+files shows its poster still (and an optional mobile still on small screens).
 
 ## Files per project (`/public/portfolio/`)
 
-For each `slug` (`sumou-jet`, `grailhaus`, `maison-padel`):
+For each `slug` (`sumou-jet`, `grailhaus`, `maison-padel`, `luum-active`):
 
 | File                      | What it is                                            |
 | ------------------------- | ----------------------------------------------------- |
 | `${slug}-poster.webp`     | poster still (also the reduced-motion / fallback image) |
+| `${slug}-poster-mobile.webp` | optional mobile still when no video files exist     |
 | `${slug}-desktop.webm`    | VP9 desktop clip (~1400px wide)                       |
 | `${slug}-desktop.mp4`     | H.264 desktop clip (~1400px wide)                     |
 | `${slug}-mobile.webm`     | VP9 mobile clip (~700px wide)                         |

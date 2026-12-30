@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useEffect, useRef } from "react";
+import { useLayoutEffect, useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/config/site";
@@ -452,7 +452,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
               See the work
             </a>
           </div>
-          {/* The work, in the first screen: real stills of the three client sites. */}
+          {/* The work, in the first screen: real stills of the client sites. */}
           <div className="hero-strip" aria-label="Selected work">
             {portfolio.map((p) => {
               const m = media[p.slug];
@@ -480,13 +480,14 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
           {portfolio.map((p, i) => {
             const m = media[p.slug];
             const ratio = m?.has ? `${m.width} / ${m.height}` : "1400 / 670";
+            const mobileRatio = m?.posterMobile ? `${m.mobileWidth} / ${m.mobileHeight}` : ratio;
             return (
               <section className="pf" id={`work-${p.slug}`} data-tint={p.tint} key={p.slug}>
                 <div className="wrap pf-grid">
                   <div className="pf-info">
                     <div className="pf-index">
                       <span className="dot-anchor" data-dot-anchor={p.slug} />
-                      {`0${i + 1} — ${p.kind ?? "Selected work"}`}
+                      {`${String(i + 1).padStart(2, "0")} — ${p.kind ?? "Selected work"}`}
                     </div>
                     <h2 className="pf-name">{p.name}</h2>
                     <p className="pf-blurb reveal-fade">{p.blurb}</p>
@@ -506,7 +507,15 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                         IntersectionObserver lazy-loads and plays the video on
                         approach; it also stays put under reduced motion or if a
                         source fails. Sizes/ratio are fixed so there is no CLS. */}
-                    <div className="pf-view" style={{ aspectRatio: ratio }}>
+                    <div
+                      className="pf-view"
+                      style={
+                        m?.posterMobile
+                          ? ({ aspectRatio: ratio, ["--pf-mobile-ratio"]: mobileRatio } as CSSProperties)
+                          : { aspectRatio: ratio }
+                      }
+                      data-mobile-ratio={m?.posterMobile ? "" : undefined}
+                    >
                       {m?.video ? (
                         <video
                           className="pf-video"
@@ -522,8 +531,28 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                           data-mobile-mp4={m.video.mobileMp4}
                         />
                       ) : m?.has ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img className="pf-video" src={m.poster} alt={`${p.name} — website`} loading="lazy" />
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            className={`pf-video${m.posterMobile ? " pf-still-desk" : ""}`}
+                            src={m.poster}
+                            alt={`${p.name} — website`}
+                            width={m.width}
+                            height={m.height}
+                            loading="lazy"
+                          />
+                          {m.posterMobile ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              className="pf-video pf-still-mob"
+                              src={m.posterMobile}
+                              alt={`${p.name} — website on mobile`}
+                              width={m.mobileWidth}
+                              height={m.mobileHeight}
+                              loading="lazy"
+                            />
+                          ) : null}
+                        </>
                       ) : (
                         <div className="pf-video" style={{ background: p.tint }} />
                       )}

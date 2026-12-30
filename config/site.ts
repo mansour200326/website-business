@@ -97,7 +97,7 @@ export const site = {
     cta: "See a working version",
   },
 
-  /** PORTFOLIO — exactly three projects, each a full-viewport moment */
+  /** PORTFOLIO — client projects, each a full-viewport moment */
   portfolio: [
     {
       slug: "sumou-jet",
@@ -124,6 +124,14 @@ export const site = {
       liveUrl: "https://maisonpadel.ae",
       kind: "Client",
       tint: "#ECF1EE",
+    },
+    {
+      slug: "luum-active",
+      name: "LUUM Active",
+      blurb: "Activewear launch site with a waitlist.",
+      liveUrl: "https://luumstudio.co.uk",
+      kind: "Client",
+      tint: "#F3EEE8",
     },
   ] as Project[],
 
