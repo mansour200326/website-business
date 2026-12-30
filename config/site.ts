@@ -133,6 +133,14 @@ export const site = {
       kind: "Client",
       tint: "#F3EEE8",
     },
+    {
+      slug: "prairies-fodder",
+      name: "Prairies Fodder Trading",
+      blurb: "Bilingual English–Arabic site for a UAE fodder trader.",
+      liveUrl: "https://prairiesfodder.ae",
+      kind: "Client",
+      tint: "#F1EEE4",
+    },
   ] as Project[],
 
   /** WEBSITES — the full picture, then the three website tiers */

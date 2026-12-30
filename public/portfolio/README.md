@@ -8,12 +8,12 @@ files shows its poster still (and an optional mobile still on small screens).
 
 ## Files per project (`/public/portfolio/`)
 
-For each `slug` (`sumou-jet`, `grailhaus`, `maison-padel`, `luum-active`):
+For each `slug` (`sumou-jet`, `grailhaus`, `maison-padel`, `luum-active`, `prairies-fodder`):
 
 | File                      | What it is                                            |
 | ------------------------- | ----------------------------------------------------- |
 | `${slug}-poster.webp`     | poster still (also the reduced-motion / fallback image) |
-| `${slug}-poster-mobile.webp` | optional mobile still when no video files exist     |
+| `${slug}-poster-mobile.webp` | optional mobile still; also the small-screen poster when a portrait mobile clip is used |
 | `${slug}-desktop.webm`    | VP9 desktop clip (~1400px wide)                       |
 | `${slug}-desktop.mp4`     | H.264 desktop clip (~1400px wide)                     |
 | `${slug}-mobile.webm`     | VP9 mobile clip (~700px wide)                         |
