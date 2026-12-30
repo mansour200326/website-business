@@ -19,6 +19,10 @@ export interface PortfolioMedia {
   /** poster intrinsic size — sets the frame's aspect-ratio so there is no CLS */
   width: number;
   height: number;
+  /** optional mobile still, used when no video files are present */
+  posterMobile: string;
+  mobileWidth: number;
+  mobileHeight: number;
   /** video sources by size + codec; null when no video files are present */
   video: {
     desktopWebm: string;
@@ -93,6 +97,11 @@ export function portfolioMedia(slug: string): PortfolioMedia {
   const hasPoster = fs.existsSync(posterAbs);
   const size = hasPoster ? imageSize(posterAbs) ?? DEFAULT : DEFAULT;
 
+  const mobilePosterFile = `${slug}-poster-mobile.webp`;
+  const mobilePosterAbs = path.join(DIR, mobilePosterFile);
+  const hasMobilePoster = fs.existsSync(mobilePosterAbs);
+  const mobileSize = hasMobilePoster ? imageSize(mobilePosterAbs) ?? DEFAULT : DEFAULT;
+
   const v = {
     desktopWebm: `${slug}-desktop.webm`,
     desktopMp4: `${slug}-desktop.mp4`,
@@ -115,6 +124,9 @@ export function portfolioMedia(slug: string): PortfolioMedia {
     poster: hasPoster ? `/portfolio/${posterFile}` : "",
     width: size.width,
     height: size.height,
+    posterMobile: hasMobilePoster ? `/portfolio/${mobilePosterFile}` : "",
+    mobileWidth: mobileSize.width,
+    mobileHeight: mobileSize.height,
     video,
   };
 }
