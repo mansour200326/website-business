@@ -28,9 +28,9 @@ export interface Package {
   name: string;
   /** inserted into the pre-filled WhatsApp quote message */
   subject: string;
-  /** large display price, e.g. "AED 750" */
+  /** large display line in place of a public price */
   price: string;
-  /** short meta under the price, e.g. "one-off" or "setup + AED 750/mo" */
+  /** short meta under the quote line, e.g. "live in 2 working days" */
   priceMeta: string;
   /** optional line above the bullets, e.g. "Everything in Starter, plus" */
   lead?: string;
@@ -154,22 +154,22 @@ export const site = {
     {
       name: "Launch",
       subject: "Launch",
-      price: "AED 750",
-      priceMeta: "one-off · live in 2 working days",
+      price: "Ask for a quote",
+      priceMeta: "Live in 2 working days",
       bullets: ["Custom brand site", "Mobile-first", "Arabic & English", "Two change rounds"],
     },
     {
       name: "Store",
       subject: "Store",
-      price: "AED 1,850",
-      priceMeta: "one-off",
+      price: "Ask for a quote",
+      priceMeta: "",
       bullets: ["Products & payments", "Checkout that converts", "Mobile-first", "Arabic & English"],
     },
     {
       name: "Signature",
       subject: "Signature",
-      price: "AED 3,670",
-      priceMeta: "one-off",
+      price: "Ask for a quote",
+      priceMeta: "",
       bullets: ["Art direction", "Custom motion", "Built from scratch", "Brand-level craft"],
     },
   ] as Package[],
@@ -184,7 +184,7 @@ export const site = {
         { from: "them", text: "Full detail tomorrow?" },
         { from: "ai", text: "Yes — 4:30pm is open. Book it?" },
         { from: "them", text: "كم السعر؟" },
-        { from: "ai", text: "Full detail is AED 350." },
+        { from: "ai", text: "I'll confirm the approved price with the team." },
         { from: "ai", text: "Booking request sent to the team." },
       ] as ChatLine[],
     },
@@ -193,8 +193,8 @@ export const site = {
       {
         name: "Starter",
         subject: "Starter",
-        price: "AED 1,500",
-        priceMeta: "setup + AED 750/mo",
+        price: "Ask for a quote",
+        priceMeta: "",
         bullets: [
           "One location",
           "24/7 WhatsApp & Instagram",
@@ -210,8 +210,8 @@ export const site = {
       {
         name: "Growth",
         subject: "Growth",
-        price: "AED 2,500",
-        priceMeta: "setup + AED 1,450/mo",
+        price: "Ask for a quote",
+        priceMeta: "",
         lead: "Everything in Starter, plus",
         bullets: [
           "Live booking: Google, Cal.com, Fresha",
@@ -225,8 +225,8 @@ export const site = {
       {
         name: "Multi-Branch",
         subject: "Multi-Branch",
-        price: "AED 4,500",
-        priceMeta: "setup + AED 2,500/mo",
+        price: "Ask for a quote",
+        priceMeta: "",
         lead: "Everything in Growth, plus",
         bullets: [
           "Several branches",
