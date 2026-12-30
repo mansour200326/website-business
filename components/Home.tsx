@@ -42,6 +42,15 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
     };
     window.addEventListener("pageshow", onPageShow);
 
+    // Portrait mobile posters (when present) replace the landscape video poster
+    // on small screens, including reduced-motion where the clip never plays.
+    if (window.matchMedia("(max-width: 820px)").matches) {
+      rootRef.current?.querySelectorAll<HTMLVideoElement>("video.pf-video").forEach((v) => {
+        const mobilePoster = v.dataset.posterMobile;
+        if (mobilePoster) v.poster = mobilePoster;
+      });
+    }
+
     if (reduce) {
       // CSS renders everything final; dot hidden, static period shown.
       return () => window.removeEventListener("pageshow", onPageShow);
@@ -529,6 +538,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                           data-desktop-mp4={m.video.desktopMp4}
                           data-mobile-webm={m.video.mobileWebm}
                           data-mobile-mp4={m.video.mobileMp4}
+                          data-poster-mobile={m.posterMobile || undefined}
                         />
                       ) : m?.has ? (
                         <>
