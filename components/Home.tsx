@@ -598,7 +598,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                 <div className="pk-name serif">{pk.name}</div>
                 <div className="pk-price">
                   <span className="pk-amount">{pk.price}</span>
-                  <span className="pk-meta">{pk.priceMeta}</span>
+                  {pk.priceMeta ? <span className="pk-meta">{pk.priceMeta}</span> : null}
                 </div>
                 <ul className="pk-bullets">
                   {pk.bullets.map((b) => (
@@ -606,7 +606,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                   ))}
                 </ul>
                 <a className="tlink sweep" href={waLink(pk.subject)} target="_blank" rel="noopener noreferrer">
-                  Get started →
+                  Ask for a quote →
                 </a>
               </div>
             ))}
@@ -659,7 +659,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                 <div className="pk-name serif">{pk.name}</div>
                 <div className="pk-price">
                   <span className="pk-amount">{pk.price}</span>
-                  <span className="pk-meta">{pk.priceMeta}</span>
+                  {pk.priceMeta ? <span className="pk-meta">{pk.priceMeta}</span> : null}
                 </div>
                 {pk.lead ? <p className="pk-lead">{pk.lead}</p> : null}
                 <ul className="pk-bullets">
@@ -673,7 +673,7 @@ export default function Home({ media }: { media: Record<string, PortfolioMedia> 
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Get started →
+                  Ask for a quote →
                 </a>
               </div>
             ))}

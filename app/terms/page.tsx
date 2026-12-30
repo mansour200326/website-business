@@ -32,10 +32,9 @@ export default function Terms() {
 
             {/*
               DRAFT — for Wakeel (General Counsel) to review before this goes live.
-              Terms of the Launch offer: AED 750 one-off, live in 2 working days.
-              50% or 100% payment by Stripe link, 2 change rounds included, refund
-              if we don't deliver the agreed site. "Up to 5 pages" and "hosting and
-              domain not included unless stated" come from ~/projects/leads/config.md.
+              Launch offer details live in the private proposal. Public pages do not
+              list prices. 50% or 100% payment by Stripe link, 2 change rounds included,
+              refund if we don't deliver the agreed site.
             */}
             <h2 id="launch-offer">The Launch offer</h2>
             <p>
@@ -43,9 +42,9 @@ export default function Terms() {
               current site and public content. If you don&apos;t want to go ahead, you owe nothing.
             </p>
             <p>
-              If you do, the Launch website is AED 750 one-off: up to
-              5 pages, built from the
-              concept you approved. Hosting and domain are not included unless the proposal says so.
+              If you do, ask for a quote. The Launch website is scoped in that
+              proposal: up to 5 pages, built from the concept you approved. Hosting
+              and domain are not included unless the proposal says so.
               You pay by Stripe payment link, either 50% to start and 50% before the site goes live,
               or 100% up front.
             </p>

@@ -14,6 +14,8 @@ For each `slug` (`sumou-jet`, `grailhaus`, `maison-padel`, `luum-active`, `prair
 | ------------------------- | ----------------------------------------------------- |
 | `${slug}-poster.webp`     | poster still (also the reduced-motion / fallback image) |
 | `${slug}-poster-mobile.webp` | optional mobile still; also the small-screen poster when a portrait mobile clip is used |
+
+Projects recorded from the current live site (`sumou-jet`, `maison-padel`, `prairies-fodder`) include both desktop and portrait mobile clips. `grailhaus.com` currently returns Cloudflare error 1014, so that project's existing media is unchanged. `luum-active` remains a still-only entry.
 | `${slug}-desktop.webm`    | VP9 desktop clip (~1400px wide)                       |
 | `${slug}-desktop.mp4`     | H.264 desktop clip (~1400px wide)                     |
 | `${slug}-mobile.webm`     | VP9 mobile clip (~700px wide)                         |
